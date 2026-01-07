@@ -2,8 +2,8 @@ from sqlalchemy import Column, Integer, String, DateTime, Enum, Text
 from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime
 import enum
-
-Base = declarative_base()
+from .database import Base
+# Base = declarative_base()
 
 class PaymentStatus(str, enum.Enum):
     PENDING = "PENDING"
