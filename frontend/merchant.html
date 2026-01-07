@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Dashboard - UPI Payments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Merchant Dashboard</h1>
+            <nav>
+                <a href="index.html">New Payment</a>
+                <a href="merchant.html" class="active">Dashboard</a>
+            </nav>
+        </header>
+        
+        <main>
+            <section class="card">
+                <h2>Manual Payment Confirmation</h2>
+                <form id="confirmPaymentForm">
+                    <div class="form-group">
+                        <label for="confirmOrderId">Order ID</label>
+                        <input type="text" id="confirmOrderId" required placeholder="ORD-123456">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="utrReference">UTR/Reference ID *</label>
+                        <input type="text" id="utrReference" required placeholder="Transaction reference from bank">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Confirm Payment</button>
+                </form>
+            </section>
+            
+            <section class="card">
+                <h2>Recent Orders</h2>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>UTR Reference</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="refreshOrdersBtn" class="btn btn-secondary">Refresh Orders</button>
+            </section>
+            
+            <section class="card">
+                <h2>Check Order Status</h2>
+                <div class="form-group">
+                    <input type="text" id="checkOrderId" placeholder="Enter Order ID">
+                    <button id="checkSingleOrderBtn" class="btn btn-secondary">Check Status</button>
+                </div>
+                <div id="orderStatusResult" class="hidden">
+                    <!-- Status will be displayed here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="merchant.js"></script>
+</body>
+</html>

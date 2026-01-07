@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment Prototype - Merchant Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UPI Payment Prototype</h1>
+            <p>Merchant Portal - Accept UPI Payments</p>
+        </header>
+        
+        <main>
+            <section class="dashboard">
+                <div class="card">
+                    <h2>Create New Payment</h2>
+                    <form id="createOrderForm">
+                        <div class="form-group">
+                            <label for="orderId">Order ID *</label>
+                            <input type="text" id="orderId" required placeholder="ORD-123456">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="amount">Amount (₹) *</label>
+                            <input type="number" id="amount" step="0.01" min="1" required placeholder="100.00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="merchantUpiId">Merchant UPI ID *</label>
+                            <input type="text" id="merchantUpiId" required placeholder="merchant@upi">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="merchantName">Merchant Name *</label>
+                            <input type="text" id="merchantName" required placeholder="Your Business Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="webhookUrl">Webhook URL (Optional)</label>
+                            <input type="url" id="webhookUrl" placeholder="https://your-webhook-url.com">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Generate QR Code</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h2>Payment QR Code</h2>
+                    <div id="paymentDisplay" class="hidden">
+                        <div class="qr-container">
+                            <img id="qrCodeImage" alt="QR Code">
+                        </div>
+                        <div class="order-info">
+                            <p><strong>Order ID:</strong> <span id="displayOrderId"></span></p>
+                            <p><strong>Amount:</strong> ₹<span id="displayAmount"></span></p>
+                            <p><strong>Status:</strong> <span id="displayStatus" class="status pending">PENDING</span></p>
+                            <p><strong>UPI ID:</strong> <span id="displayUpiId"></span></p>
+                        </div>
+                        <div class="actions">
+                            <button id="checkStatusBtn" class="btn btn-secondary">Check Status</button>
+                            <a href="merchant.html" class="btn btn-secondary">Go to Dashboard</a>
+                        </div>
+                    </div>
+                    <div id="noPaymentMessage">
+                        <p>Create a payment to see the QR code here</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>How to Use</h2>
+                <ol class="instructions">
+                    <li>Fill in the order details and click "Generate QR Code"</li>
+                    <li>Display the QR code to your customer</li>
+                    <li>Customer scans QR with any UPI app (GPay, PhonePe, etc.)</li>
+                    <li>Payment goes directly to your bank account</li>
+                    <li>Check payment status or manually confirm with UTR</li>
+                </ol>
+            </section>
+        </main>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
